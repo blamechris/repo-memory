@@ -47,8 +47,6 @@ For the delegated mission, this directive grants: **self-merge under the merge g
 
 Delegated implementation includes gated review, synchronous merge, verification and ledger updates in both normal development and prime-directive mode. Do not ask again merely because a PR is ready. This authority covers only the selected work and its necessary prerequisites; unrelated PRs remain outside scope. Honor an explicit user merge hold and actual repository/host restrictions, naming the specific restriction when it prevents execution. Owner presence does not change the run mode.
 
-Self-merge is **not** authorized for repo-memory (owner-reserved, recorded in `.claude/skill-profile.md`). Every merge is a human act — PRs accumulate for human review (or `/batch-merge` at explicit user request), and the merge gate below stops at "ready to merge": run every gate, record the clean verdict, but do not execute the merge.
-
 ## Per-issue loop (self-contained — run for every issue, every wave)
 
 For an interrupted attempt, restore its branch/worktree and step from the durable run record, verify ownership and current repository state, then resume within its consumed limits. The fresh-main/new-branch steps apply to a new attempt; resuming the same attempt neither discards its work nor consumes a second start. Another run's branch and unverified dirty work remain outside this run's ownership.
