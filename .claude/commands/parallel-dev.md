@@ -200,13 +200,15 @@ For each successfully created PR (one at a time, sequentially):
 
 | Verdict | Meaning | Action |
 |---------|---------|--------|
-| Clean | No critical findings, all comments addressed | Edit PR body: `Refs` → `Closes`. Mark issue done |
-| Needs attention | Critical findings or unresolved comments | Keep `Refs`. Flag for user |
-| Broken | Tests failing after review fixes | Keep `Refs`. Flag for user |
+| Clean | No blocking findings, all dispositions evidenced | Edit PR body: `Refs` → `Closes` only if acceptance is met; proceed to coordinator merge gates |
+| Needs attention | Blocking findings or unresolved dispositions | Keep `Refs`; repair within remaining attempts or record the precise blocker |
+| Broken | Tests failing after review fixes | Keep `Refs`; repair within remaining attempts or record the failed gate |
 
 4. **Two fix attempts max** — if /full-review finds critical issues, fix them. If a second attempt still fails, flag and move on.
 
-5. **Update progress table** after each review.
+5. **Coordinator delivery:** implementation workers do NOT merge the PR; the coordinator owns review and delivery. For delegated implementation in either normal or prime mode, verify final-commit CI, `/full-review`, required resolved threads and repository requirements, then merge synchronously in dependency order without another confirmation. Refresh dependent PRs after their base changes. Respect explicit holds and required external approvals; never bypass gates or use `--admin`/`--auto`. Verify `MERGED` and record the merge SHA, acceptance and follow-ups in the ledger before marking the issue delivered. A clean open PR is reviewed, not delivered.
+
+6. **Update progress table** after each review/merge. When the selected package finishes, normal mode writes the verified seed and requests a fresh session; prime mode checkpoints and continues only its authorized mission within the original limits.
 
 **CRITICAL:** Reviews run sequentially, never in parallel. Each review may push commits, and reviews benefit from focus.
 
@@ -224,13 +226,13 @@ After all reviews complete, output final summary:
 
 | # | Issue | PR | Review Verdict | Status |
 |---|-------|----|---------------|--------|
-| 1 | #12 — Add retry logic | [#45](url) | Approve | Ready to merge |
-| 2 | #15 — Fix login timeout | [#46](url) | Approve | Ready to merge |
+| 1 | #12 — Add retry logic | [#45](url) | Approve | Merged; SHA recorded |
+| 2 | #15 — Fix login timeout | [#46](url) | Approve | Merged; SHA recorded |
 | 3 | #18 — Add integration tests | — | — | Failed (implementation) |
 | 4 | #20 — Update error messages | [#48](url) | Request Changes | Needs attention |
 
 ### Summary
-- **Ready to merge:** N PRs
+- **Verified merged:** N PRs
 - **Needs attention:** M PRs (details below)
 - **Failed (implementation):** K issues
 - **Decomposed:** J issues → L sub-issues created
@@ -244,7 +246,9 @@ After all reviews complete, output final summary:
 - **#18** — Add integration tests: npm test error: missing fixture. Consider running `/autonomous-dev-flow #18` for sequential diagnostics.
 
 ### Next Steps
-- Merge ready PRs: `/batch-merge #45 #46`
+- State the actual remaining gate for open PRs; request an owner action only if required
+- Normal mode: verified seed path for the next session
+- Prime mode: next authorized item, or the actual stop condition
 - Address flagged PRs
 - Retry failed issues: `/autonomous-dev-flow #18`
 ```
@@ -392,7 +396,7 @@ This makes the skill **idempotent** — safe to re-run without duplicating work.
 2. **TDD is mandatory** — RED → GREEN → REFACTOR for every agent. No skipping tests.
 3. **Branch from main** — Every agent branches from its worktree HEAD (which is main). Never stack branches.
 4. **One confirmation point** — The initial queue approval. Everything after is fully autonomous.
-5. **Never merge** — PRs accumulate for user review. Agents keep working.
+5. **Worker/coordinator ownership** — Workers never merge; the coordinator completes required review, final-commit CI, gated merge and ledger update for authorized delivery in either mode.
 6. **Reviews run sequentially** — Never run /full-review in parallel. Each review may push commits and benefits from focus.
 7. **Two fix attempts max** — If /full-review finds critical issues, fix them. Second failure → flag and move on.
 8. **Hard cap 10 issues** — Parallel sessions should be focused. Refuse larger queues.
