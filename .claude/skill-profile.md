@@ -80,15 +80,9 @@
 
 ### Self-merge posture
 
-**Withheld.** Every merge in this repo is a human act. However clean the review and
-the checks are, PRs accumulate for `/batch-merge` or user review rather than
-self-merging, so Critical Rule 5 must be written in its WITHHELD form. `merge:on`
-is not honoured: an invocation flag cannot grant authority the repo withholds.
+**Gated.** Delegated implementation in normal and prime-directive modes includes merging its in-scope PRs once every Unattended Merge Gate condition is met, then verifying and recording delivery. Honor explicit user holds and actual repository/host restrictions. Set by /project-genesis; flip it by editing both pins.
 
-Recorded in the profile, not just in the installed skill: `.claude/commands/` is
-regenerated on every `skill update`, this file is not. Without this line the next
-update takes the template default — gated self-merge — and silently re-enables
-unattended merges that were deliberately withheld.
+Owner rule (2026-12-24): no repository requires the owner to merge personally. The only exception is a project that deploys to an app store, or is in production with a user base; this repository is neither today. Forked or outside-contributor PRs still need the owner's approval, and any deploy or release step keeps its own gate.
 
 - Branch prefix `auto/`; worktrees under `.claude/worktrees/`. Per-issue verification = the full gate; run `npm run lint` independently (worktree agents leave unused vars that pass typecheck but fail lint).
 
@@ -111,15 +105,9 @@ unattended merges that were deliberately withheld.
 
 ### Self-merge posture
 
-**Withheld.** Every merge in this repo is a human act. However clean the review and
-the checks are, PRs accumulate for the user rather than self-merging, so Critical
-Rule 5 must be written in its WITHHELD form and the Unattended Merge Gate does not
-apply here.
+**Gated.** Delegated implementation in normal and prime-directive modes includes merging its in-scope PRs once every Unattended Merge Gate condition is met, then verifying and recording delivery. Honor explicit user holds and actual repository/host restrictions. Set by /project-genesis; flip it by editing both pins.
 
-Recorded in the profile, not just in the installed skill: `.claude/commands/` is
-regenerated on every `skill update`, this file is not. Without this line the next
-update takes the template default — gated self-merge — and silently re-enables
-unattended merges that were deliberately withheld.
+Owner rule (2026-12-24): no repository requires the owner to merge personally. The only exception is a project that deploys to an app store, or is in production with a user base; this repository is neither today. Forked or outside-contributor PRs still need the owner's approval, and any deploy or release step keeps its own gate.
 
 - Full-gate verification per agent; worktrees under `.claude/worktrees/`; lint independently. Decompose only issues genuinely too large to implement directly.
 
