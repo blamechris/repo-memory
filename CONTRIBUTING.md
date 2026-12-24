@@ -141,6 +141,10 @@ docs: add README and usage guide
 5. PRs require passing CI checks (typecheck + lint + test + build).
 6. No force pushes to `main`.
 
+## Releases
+
+Every version bump must add its entry to [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog format) in the same pull request as the `package.json` bump. Publishing to npm remains a separate, manual step by the maintainer.
+
 ## Reporting Issues
 
 Use GitHub Issues with the provided issue templates. Include:

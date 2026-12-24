@@ -61,7 +61,7 @@ State the resolved next version before continuing.
 
 Generate the release notes for the changes since `--from` (default: previous release tag). **Prefer the `/changelog` skill** — invoke it for the range (`/changelog --from=<prev tag> --version=<new version>`) and use its rendered section as the release notes. If `/changelog` is not installed, fall back to generating notes directly from merged PR titles / commit subjects in range.
 
-repo-memory has `/changelog` installed: invoke `/changelog --from=<prev tag> --version=<new version> --output=release` and use its rendered section as the GitHub release body. The project keeps **no `CHANGELOG.md` file** — release notes live only as GitHub releases.
+repo-memory has `/changelog` installed: invoke `/changelog --from=<prev tag> --version=<new version> --output=release` and use its rendered section as the GitHub release body. The project keeps a `CHANGELOG.md` (Keep a Changelog): add the rendered section under a new `## [<new version>] - <date>` heading in the version-bump PR, and use the same text for the GitHub release body.
 
 ### 5. Build the release artifacts
 

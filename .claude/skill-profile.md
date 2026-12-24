@@ -27,7 +27,7 @@
 - Publish: `npm publish --access public` (package `@blamechris/repo-memory`). Auth: `npm whoami`; publish needs an **interactive OTP via browser**.
 - Footguns (hard-won): after OTP the publish **usually succeeds on the first attempt — do NOT retry** (retry fails "already published"). Always show the **FULL** publish output (never `tail`) so the OTP URL is visible. Run `npm run lint` **independently** before publishing.
 - Version bump: `npm version <type> --no-git-tag-version` (no local tag — PR-based, no direct push). Bump lands via PR; after merge, tag the merged commit and push **only the tag**.
-- Release notes: invoke `/changelog --output=release` — repo keeps **no `CHANGELOG.md`**; notes live only as GitHub releases.
+- Release notes: invoke `/changelog --output=release` — the repo keeps a `CHANGELOG.md` (Keep a Changelog); every version bump PR must add its entry, and the same section is used for the GitHub release body.
 - Post-publish verify: `npx -y @blamechris/repo-memory` completes an MCP `initialize` handshake returning `serverInfo {name:"repo-memory", version:<new>}`.
 - Note: tagging began at `v0.7.0`; earlier published versions (0.1.0–0.6.0) have no git tags, and npm `0.6.0` predates the tool-group feature.
 
@@ -45,7 +45,7 @@
 ## changelog Customizations
 - Squash-merge enumeration: `gh pr list --state merged --base main`; previous release via `git describe --tags --abbrev=0` (root-commit fallback — tags only exist from v0.7.0 on).
 - Categorize by conventional-commit type: feat→Added, fix→Fixed, refactor/perf→Changed, security→Security; omit chore/version-bump noise.
-- Output: **GitHub release body** (`--output=release`) — repo keeps no `CHANGELOG.md` file.
+- Output: **GitHub release body** (`--output=release`) — also add the rendered section to `CHANGELOG.md` in the version-bump PR.
 
 ## agent-review Customizations
 - Persona: senior TypeScript/Node systems reviewer for a headless MCP server — thinks in cache correctness, deterministic hashing, SQLite integrity, and the per-tool token budget.
